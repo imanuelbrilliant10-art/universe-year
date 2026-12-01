@@ -10,285 +10,269 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
 
 :root {
-  --navy: #101d2b;
-  --paper: #f1eee6;
-  --white: #faf9f5;
-  --gold: #b69a62;
-  --muted: #777f7e;
-  --line: #d8d2c6;
+  --navy:#101d2b;
+  --paper:#f1eee6;
+  --white:#faf9f5;
+  --gold:#b69a62;
+  --muted:#777f7e;
+  --line:#d8d2c6;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--paper);
+  color:var(--navy);
+  font-family:'DM Sans',sans-serif;
 }
 
-body {
-  background: var(--paper);
-  color: var(--navy);
-  font-family: 'DM Sans', sans-serif;
+header{
+  background:var(--navy);
+  color:var(--paper);
+  padding:22px 7%;
+  border-bottom:2px solid var(--gold);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
 }
 
-header {
-  background: var(--navy);
-  color: var(--paper);
-  padding: 22px 7%;
-  border-bottom: 2px solid var(--gold);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.brand{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
 }
 
-.brand {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
+header a{
+  color:var(--paper);
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:1px;
 }
 
-header a {
-  color: var(--paper);
-  text-decoration: none;
-  font-size: 11px;
-  letter-spacing: 1px;
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:55px 22px 90px;
 }
 
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 55px 22px 90px;
+.eyebrow{
+  color:#927640;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:16px;
 }
 
-.eyebrow {
-  color: #927640;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  margin-bottom: 16px;
+h1{
+  font:500 clamp(36px,6vw,58px)/1.1 'Playfair Display',serif;
 }
 
-h1 {
-  font: 500 clamp(36px, 6vw, 58px)/1.1 'Playfair Display', serif;
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:550px;
+  margin-top:18px;
 }
 
-.subtitle {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 550px;
-  margin-top: 18px;
+.login{
+  max-width:480px;
+  margin-top:40px;
+  background:var(--white);
+  border:1px solid var(--line);
+  padding:30px;
 }
 
-.login {
-  max-width: 480px;
-  margin-top: 40px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  padding: 30px;
+.login h2,.panel h2{
+  font:500 25px 'Playfair Display',serif;
+  margin-bottom:22px;
 }
 
-.login h2,
-.panel h2 {
-  font: 500 25px 'Playfair Display', serif;
-  margin-bottom: 22px;
+label{
+  display:block;
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#697171;
+  margin:18px 0 8px;
 }
 
-label {
-  display: block;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #697171;
-  margin: 18px 0 8px;
+input,textarea,select{
+  width:100%;
+  border:1px solid #d4cec1;
+  background:#f8f6f0;
+  padding:13px;
+  border-radius:0;
+  font:14px 'DM Sans',sans-serif;
+  color:var(--navy);
+  outline:none;
 }
 
-input, textarea, select {
-  width: 100%;
-  border: 1px solid #d4cec1;
-  background: #f8f6f0;
-  padding: 13px;
-  border-radius: 0;
-  font: 14px 'DM Sans', sans-serif;
-  color: var(--navy);
-  outline: none;
+input:focus,textarea:focus,select:focus{
+  border-color:var(--gold);
 }
 
-input:focus, textarea:focus, select:focus {
-  border-color: var(--gold);
+textarea{
+  min-height:110px;
+  resize:vertical;
 }
 
-textarea {
-  min-height: 110px;
-  resize: vertical;
+button{
+  border:1px solid var(--navy);
+  padding:13px 17px;
+  background:transparent;
+  color:var(--navy);
+  cursor:pointer;
+  font:700 10px 'DM Sans',sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 
-button {
-  border: 1px solid var(--navy);
-  padding: 13px 17px;
-  background: transparent;
-  color: var(--navy);
-  cursor: pointer;
-  font: 700 10px 'DM Sans', sans-serif;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+button.primary{
+  background:var(--navy);
+  color:var(--paper);
 }
 
-button.primary {
-  background: var(--navy);
-  color: var(--paper);
+button:disabled{
+  opacity:.5;
+  cursor:wait;
 }
 
-button:disabled {
-  opacity: .5;
-  cursor: wait;
+button:hover{opacity:.82}
+
+.login button{
+  width:100%;
+  margin-top:22px;
 }
 
-button:hover {
-  opacity: .82;
+.message{
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+  color:#927640;
+  min-height:18px;
+  overflow-wrap:anywhere;
 }
 
-.login button {
-  width: 100%;
-  margin-top: 22px;
+.dashboard{
+  display:none;
+  margin-top:45px;
 }
 
-.message {
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 15px;
-  color: #927640;
-  min-height: 18px;
-  overflow-wrap: anywhere;
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
 }
 
-.dashboard {
-  display: none;
-  margin-top: 45px;
+.toolbar h2{
+  font:500 29px 'Playfair Display',serif;
 }
 
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+.workspace{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:22px;
 }
 
-.toolbar h2 {
-  font: 500 29px 'Playfair Display', serif;
+.panel{
+  background:var(--white);
+  border:1px solid var(--line);
+  padding:27px;
+  min-width:0;
 }
 
-.workspace {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 22px;
+.form-actions{
+  display:flex;
+  gap:10px;
+  margin-top:22px;
 }
 
-.panel {
-  background: var(--white);
-  border: 1px solid var(--line);
-  padding: 27px;
-  min-width: 0;
+.form-actions button{flex:1}
+
+.year-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 
-.form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 22px;
+.year-item{
+  padding:19px;
+  border:1px solid var(--line);
+  background:#f8f6f0;
+  min-width:0;
 }
 
-.form-actions button {
-  flex: 1;
+.year-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
 }
 
-.year-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.year-number{
+  font:500 30px 'Playfair Display',serif;
+  overflow-wrap:anywhere;
 }
 
-.year-item {
-  padding: 19px;
-  border: 1px solid var(--line);
-  background: #f8f6f0;
-  min-width: 0;
+.status{
+  color:#927640;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 
-.year-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+.year-item h3{
+  font:500 20px 'Playfair Display',serif;
+  margin-top:10px;
+  overflow-wrap:anywhere;
 }
 
-.year-number {
-  font: 500 30px 'Playfair Display', serif;
-  overflow-wrap: anywhere;
+.year-item p{
+  color:#707777;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:8px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 
-.status {
-  color: #927640;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+.item-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:15px;
 }
 
-.year-item h3 {
-  font: 500 20px 'Playfair Display', serif;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
+.item-actions button{
+  padding:9px 11px;
+  font-size:9px;
 }
 
-.year-item p {
-  color: #707777;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 8px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.empty{
+  color:#858b89;
+  font-size:13px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
 }
 
-.item-actions {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  margin-top: 15px;
+.note{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-top:20px;
+  border-left:2px solid var(--gold);
+  padding-left:13px;
 }
 
-.item-actions button {
-  padding: 9px 11px;
-  font-size: 9px;
-}
-
-.empty {
-  color: #858b89;
-  font-size: 13px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-.note {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: 20px;
-  border-left: 2px solid var(--gold);
-  padding-left: 13px;
-}
-
-@media(max-width:760px) {
-  .workspace {
-    grid-template-columns: 1fr;
-  }
-
-  main {
-    padding-top: 38px;
-  }
-
-  .panel, .login {
-    padding: 22px;
-  }
+@media(max-width:760px){
+  .workspace{grid-template-columns:1fr}
+  main{padding-top:38px}
+  .panel,.login{padding:22px}
 }
 </style>
 </head>
@@ -392,7 +376,9 @@ const PUBLISHABLE_KEY =
 const $ = id => document.getElementById(id);
 
 let adminPassword = "";
+let yearsCache = [];
 
+/* Call Supabase Edge Function */
 async function callAdmin(action, data = {}) {
   let response;
 
@@ -411,12 +397,11 @@ async function callAdmin(action, data = {}) {
     });
   } catch (error) {
     throw new Error(
-      "Tidak dapat terhubung ke Supabase. Periksa CORS atau URL function."
+      "Gagal terhubung. Periksa koneksi, CORS, dan URL function."
     );
   }
 
   const text = await response.text();
-
   let result = {};
 
   try {
@@ -427,13 +412,29 @@ async function callAdmin(action, data = {}) {
 
   if (!response.ok) {
     throw new Error(
-      result.error || result.message || "Request gagal: " + response.status
+      result.error ||
+      result.message ||
+      "Request gagal dengan status " + response.status
     );
+  }
+
+  if (result.error) {
+    throw new Error(result.error);
   }
 
   return result;
 }
 
+/* Handle different list response formats */
+function extractYears(result) {
+  if (Array.isArray(result)) return result;
+  if (Array.isArray(result.data)) return result.data;
+  if (Array.isArray(result.years)) return result.years;
+  if (Array.isArray(result.records)) return result.records;
+  return [];
+}
+
+/* Escape text before inserting into HTML */
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -444,21 +445,34 @@ function escapeHTML(value) {
   }[char]));
 }
 
+/* LOGIN */
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  adminPassword = $("password").value;
+  const enteredPassword = $("password").value.trim();
+
+  if (!enteredPassword) {
+    $("loginMessage").textContent = "Masukkan password admin.";
+    return;
+  }
+
+  adminPassword = enteredPassword;
   $("loginMessage").textContent = "Checking access...";
   $("loginBtn").disabled = true;
 
   try {
-    await callAdmin("list");
+    // One list request checks access and loads the archive.
+    const result = await callAdmin("list");
 
+    yearsCache = extractYears(result);
+
+    // Show dashboard immediately after successful response.
     $("loginPanel").style.display = "none";
     $("dashboard").style.display = "block";
     $("password").value = "";
+    $("loginMessage").textContent = "";
 
-    await loadYears();
+    renderYears(yearsCache);
   } catch (error) {
     adminPassword = "";
     $("loginMessage").textContent = error.message;
@@ -467,25 +481,28 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 
+/* LOAD ARCHIVE */
 async function loadYears() {
   $("yearList").innerHTML =
     '<p class="empty">Loading archive...</p>';
 
   try {
     const result = await callAdmin("list");
-    renderYears(result.data || []);
+    yearsCache = extractYears(result);
+    renderYears(yearsCache);
   } catch (error) {
     $("yearList").innerHTML =
       '<p class="empty">' + escapeHTML(error.message) + '</p>';
   }
 }
 
+/* RENDER ARCHIVE */
 function renderYears(years) {
   $("yearList").innerHTML = "";
 
   if (!years.length) {
     $("yearList").innerHTML =
-      '<p class="empty">Belum ada universe year.</p>';
+      '<p class="empty">Belum ada universe year. Tambahkan tahun melalui form.</p>';
     return;
   }
 
@@ -498,8 +515,10 @@ function renderYears(years) {
         <div class="year-number">${escapeHTML(item.year)}</div>
         <div class="status">${escapeHTML(item.status)}</div>
       </div>
+
       <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.description)}</p>
+      <p>${escapeHTML(item.description || "")}</p>
+
       <div class="item-actions">
         <button type="button" data-action="edit">Edit</button>
         <button type="button" data-action="toggle">
@@ -522,19 +541,25 @@ function renderYears(years) {
   });
 }
 
+/* EDIT */
 function editYear(item) {
   $("editId").value = item.id;
-  $("year").value = item.year;
-  $("title").value = item.title;
-  $("description").value = item.description || "";
-  $("status").value = item.status;
+  $("year").value = item.year ?? "";
+  $("title").value = item.title ?? "";
+  $("description").value = item.description ?? "";
+  $("status").value = item.status ?? "draft";
 
   $("formTitle").textContent = "Edit Universe Year";
   $("saveBtn").textContent = "Update Year";
+  $("formMessage").textContent = "";
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
+/* RESET FORM */
 function resetForm() {
   $("yearForm").reset();
   $("editId").value = "";
@@ -543,6 +568,7 @@ function resetForm() {
   $("formMessage").textContent = "";
 }
 
+/* ADD / UPDATE */
 $("yearForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -555,15 +581,25 @@ $("yearForm").addEventListener("submit", async event => {
     status: $("status").value
   };
 
+  if (!item.year || !item.title || !item.description) {
+    $("formMessage").textContent = "Lengkapi semua kolom terlebih dahulu.";
+    return;
+  }
+
   $("formMessage").textContent = "Saving...";
   $("saveBtn").disabled = true;
 
   try {
     if (id) {
-      await callAdmin("update", { id, ...item });
+      await callAdmin("update", {
+        id,
+        ...item
+      });
+
       $("formMessage").textContent = "Universe year updated.";
     } else {
       await callAdmin("add", item);
+
       $("formMessage").textContent = "Universe year added.";
     }
 
@@ -576,8 +612,10 @@ $("yearForm").addEventListener("submit", async event => {
   }
 });
 
+/* PUBLISH / UNPUBLISH */
 async function toggleYear(item) {
-  const status = item.status === "published" ? "draft" : "published";
+  const newStatus =
+    item.status === "published" ? "draft" : "published";
 
   try {
     await callAdmin("update", {
@@ -585,7 +623,7 @@ async function toggleYear(item) {
       year: item.year,
       title: item.title,
       description: item.description || "",
-      status
+      status: newStatus
     });
 
     await loadYears();
@@ -594,26 +632,40 @@ async function toggleYear(item) {
   }
 }
 
+/* DELETE */
 async function deleteYear(item) {
-  if (!confirm("Hapus universe year " + item.year + "?")) return;
+  const confirmed = confirm(
+    "Hapus universe year " + item.year + "?"
+  );
+
+  if (!confirmed) return;
 
   try {
-    await callAdmin("delete", { id: item.id });
+    await callAdmin("delete", {
+      id: item.id
+    });
+
     await loadYears();
   } catch (error) {
     alert(error.message);
   }
 }
 
+/* BUTTONS */
 $("resetBtn").addEventListener("click", resetForm);
 
 $("logoutBtn").addEventListener("click", () => {
-  adminPassword = EWNPASTIBISA "";
+  adminPassword = "";
+  yearsCache = [];
+
   $("dashboard").style.display = "none";
   $("loginPanel").style.display = "block";
+
   $("loginMessage").textContent = "";
   $("formMessage").textContent = "";
   $("password").value = "";
+
+  resetForm();
 });
 </script>
 
