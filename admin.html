@@ -11,11 +11,10 @@
 
 :root {
   --navy: #101d2b;
-  --navy2: #1a2b3c;
   --paper: #f1eee6;
   --white: #faf9f5;
   --gold: #b69a62;
-  --muted: #818987;
+  --muted: #777f7e;
   --line: #d8d2c6;
 }
 
@@ -73,7 +72,7 @@ h1 {
 }
 
 .subtitle {
-  color: #727a7a;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.8;
   max-width: 550px;
@@ -139,13 +138,13 @@ button.primary {
   color: var(--paper);
 }
 
-button:hover {
-  opacity: .82;
-}
-
 button:disabled {
   opacity: .5;
   cursor: wait;
+}
+
+button:hover {
+  opacity: .82;
 }
 
 .login button {
@@ -270,7 +269,7 @@ button:disabled {
 }
 
 .note {
-  color: #777f7e;
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.8;
   margin-top: 20px;
@@ -345,27 +344,13 @@ button:disabled {
           <input type="hidden" id="editId">
 
           <label for="year">Universe Year</label>
-          <input
-            id="year"
-            type="text"
-            placeholder="Example: 1964"
-            required
-          >
+          <input id="year" type="text" placeholder="Example: 1964" required>
 
           <label for="title">Era Name</label>
-          <input
-            id="title"
-            type="text"
-            placeholder="Example: The New Republic"
-            required
-          >
+          <input id="title" type="text" placeholder="Example: The New Republic" required>
 
           <label for="description">Description</label>
-          <textarea
-            id="description"
-            placeholder="Describe this universe era..."
-            required
-          ></textarea>
+          <textarea id="description" placeholder="Describe this universe era..." required></textarea>
 
           <label for="status">Publication Status</label>
           <select id="status">
@@ -374,13 +359,8 @@ button:disabled {
           </select>
 
           <div class="form-actions">
-            <button class="primary" type="submit" id="saveBtn">
-              Save Year
-            </button>
-
-            <button type="button" id="resetBtn">
-              Reset
-            </button>
+            <button class="primary" type="submit" id="saveBtn">Save Year</button>
+            <button type="button" id="resetBtn">Reset</button>
           </div>
 
           <p class="message" id="formMessage"></p>
@@ -394,7 +374,6 @@ button:disabled {
 
       <section class="panel">
         <h2>Universe Archive</h2>
-
         <div class="year-list" id="yearList">
           <p class="empty">Login untuk memuat archive.</p>
         </div>
@@ -410,24 +389,7 @@ const FUNCTION_URL =
 const PUBLISHABLE_KEY =
   "sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4";
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("loginForm");
-const loginMessage = document.getElementById("loginMessage");
-const formMessage = document.getElementById("formMessage");
-
-const loginBtn = document.getElementById("loginBtn");
-const saveBtn = document.getElementById("saveBtn");
-
-const yearForm = document.getElementById("yearForm");
-const yearList = document.getElementById("yearList");
-
-const passwordInput = document.getElementById("password");
-const editIdInput = document.getElementById("editId");
-const yearInput = document.getElementById("year");
-const titleInput = document.getElementById("title");
-const descriptionInput = document.getElementById("description");
-const statusInput = document.getElementById("status");
+const $ = id => document.getElementById(id);
 
 let adminPassword = "";
 
@@ -440,7 +402,6 @@ async function callAdmin(action, data = {}) {
       headers: {
         "Content-Type": "application/json",
         "apikey": PUBLISHABLE_KEY,
-        "Authorization": "Bearer " + PUBLISHABLE_KEY,
         "x-admin-password": adminPassword
       },
       body: JSON.stringify({
@@ -450,71 +411,27 @@ async function callAdmin(action, data = {}) {
     });
   } catch (error) {
     throw new Error(
-      "Gagal menghubungi server. Periksa koneksi atau CORS Edge Function."
+      "Tidak dapat terhubung ke Supabase. Periksa CORS atau URL function."
     );
   }
 
-  const responseText = await response.text();
+  const text = await response.text();
 
   let result = {};
 
   try {
-    result = responseText ? JSON.parse(responseText) : {};
+    result = text ? JSON.parse(text) : {};
   } catch {
-    result = {
-      error: responseText || "Server memberikan respons tidak valid."
-    };
+    result = { error: text };
   }
 
   if (!response.ok) {
     throw new Error(
-      result.error ||
-      result.message ||
-      "Request gagal. Status: " + response.status
+      result.error || result.message || "Request gagal: " + response.status
     );
   }
 
   return result;
-}
-
-loginForm.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  adminPassword = passwordInput.value;
-  loginMessage.textContent = "Checking access...";
-  loginBtn.disabled = true;
-
-  try {
-    await callAdmin("list");
-
-    loginPanel.style.display = "none";
-    dashboard.style.display = "block";
-
-    passwordInput.value = "";
-    loginMessage.textContent = "";
-
-    await loadYears();
-  } catch (error) {
-    adminPassword = "";
-    loginMessage.textContent = error.message;
-  } finally {
-    loginBtn.disabled = false;
-  }
-});
-
-async function loadYears() {
-  yearList.innerHTML =
-    '<p class="empty">Loading archive...</p>';
-
-  try {
-    const result = await callAdmin("list");
-    renderYears(result.data || []);
-  } catch (error) {
-    yearList.innerHTML =
-      '<p class="empty">Gagal memuat data: ' +
-      escapeHTML(error.message) +
-      '</p>';
-  }
 }
 
 function escapeHTML(value) {
@@ -527,11 +444,47 @@ function escapeHTML(value) {
   }[char]));
 }
 
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  adminPassword = $("password").value;
+  $("loginMessage").textContent = "Checking access...";
+  $("loginBtn").disabled = true;
+
+  try {
+    await callAdmin("list");
+
+    $("loginPanel").style.display = "none";
+    $("dashboard").style.display = "block";
+    $("password").value = "";
+
+    await loadYears();
+  } catch (error) {
+    adminPassword = "";
+    $("loginMessage").textContent = error.message;
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+async function loadYears() {
+  $("yearList").innerHTML =
+    '<p class="empty">Loading archive...</p>';
+
+  try {
+    const result = await callAdmin("list");
+    renderYears(result.data || []);
+  } catch (error) {
+    $("yearList").innerHTML =
+      '<p class="empty">' + escapeHTML(error.message) + '</p>';
+  }
+}
+
 function renderYears(years) {
-  yearList.innerHTML = "";
+  $("yearList").innerHTML = "";
 
   if (!years.length) {
-    yearList.innerHTML =
+    $("yearList").innerHTML =
       '<p class="empty">Belum ada universe year.</p>';
     return;
   }
@@ -542,25 +495,16 @@ function renderYears(years) {
 
     card.innerHTML = `
       <div class="year-head">
-        <div class="year-number">
-          ${escapeHTML(item.year)}
-        </div>
-        <div class="status">
-          ${escapeHTML(item.status)}
-        </div>
+        <div class="year-number">${escapeHTML(item.year)}</div>
+        <div class="status">${escapeHTML(item.status)}</div>
       </div>
-
       <h3>${escapeHTML(item.title)}</h3>
-
       <p>${escapeHTML(item.description)}</p>
-
       <div class="item-actions">
         <button type="button" data-action="edit">Edit</button>
-
         <button type="button" data-action="toggle">
           ${item.status === "published" ? "Unpublish" : "Publish"}
         </button>
-
         <button type="button" data-action="delete">Delete</button>
       </div>
     `;
@@ -574,80 +518,66 @@ function renderYears(years) {
     card.querySelector('[data-action="delete"]')
       .addEventListener("click", () => deleteYear(item));
 
-    yearList.appendChild(card);
+    $("yearList").appendChild(card);
   });
 }
 
 function editYear(item) {
-  editIdInput.value = item.id;
-  yearInput.value = item.year;
-  titleInput.value = item.title;
-  descriptionInput.value = item.description || "";
-  statusInput.value = item.status;
+  $("editId").value = item.id;
+  $("year").value = item.year;
+  $("title").value = item.title;
+  $("description").value = item.description || "";
+  $("status").value = item.status;
 
-  document.getElementById("formTitle").textContent =
-    "Edit Universe Year";
+  $("formTitle").textContent = "Edit Universe Year";
+  $("saveBtn").textContent = "Update Year";
 
-  saveBtn.textContent = "Update Year";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function resetForm() {
-  yearForm.reset();
-  editIdInput.value = "";
-
-  document.getElementById("formTitle").textContent =
-    "Add Universe Year";
-
-  saveBtn.textContent = "Save Year";
-  formMessage.textContent = "";
+  $("yearForm").reset();
+  $("editId").value = "";
+  $("formTitle").textContent = "Add Universe Year";
+  $("saveBtn").textContent = "Save Year";
+  $("formMessage").textContent = "";
 }
 
-yearForm.addEventListener("submit", async event => {
+$("yearForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const id = editIdInput.value;
+  const id = $("editId").value;
 
   const item = {
-    year: yearInput.value.trim(),
-    title: titleInput.value.trim(),
-    description: descriptionInput.value.trim(),
-    status: statusInput.value
+    year: $("year").value.trim(),
+    title: $("title").value.trim(),
+    description: $("description").value.trim(),
+    status: $("status").value
   };
 
-  formMessage.textContent = "Saving...";
-  saveBtn.disabled = true;
+  $("formMessage").textContent = "Saving...";
+  $("saveBtn").disabled = true;
 
   try {
     if (id) {
-      await callAdmin("update", {
-        id,
-        ...item
-      });
-
-      formMessage.textContent = "Universe year updated.";
+      await callAdmin("update", { id, ...item });
+      $("formMessage").textContent = "Universe year updated.";
     } else {
       await callAdmin("add", item);
-
-      formMessage.textContent = "Universe year added.";
+      $("formMessage").textContent = "Universe year added.";
     }
 
     resetForm();
     await loadYears();
   } catch (error) {
-    formMessage.textContent = error.message;
+    $("formMessage").textContent = error.message;
   } finally {
-    saveBtn.disabled = false;
+    $("saveBtn").disabled = false;
   }
 });
 
 async function toggleYear(item) {
-  const newStatus =
-    item.status === "published" ? "draft" : "published";
+  const status = item.status === "published" ? "draft" : "published";
 
   try {
     await callAdmin("update", {
@@ -655,7 +585,7 @@ async function toggleYear(item) {
       year: item.year,
       title: item.title,
       description: item.description || "",
-      status: newStatus
+      status
     });
 
     await loadYears();
@@ -665,37 +595,27 @@ async function toggleYear(item) {
 }
 
 async function deleteYear(item) {
-  if (!confirm("Hapus universe year " + item.year + "?")) {
-    return;
-  }
+  if (!confirm("Hapus universe year " + item.year + "?")) return;
 
   try {
-    await callAdmin("delete", {
-      id: item.id
-    });
-
+    await callAdmin("delete", { id: item.id });
     await loadYears();
   } catch (error) {
     alert(error.message);
   }
 }
 
-document.getElementById("resetBtn")
-  .addEventListener("click", resetForm);
+$("resetBtn").addEventListener("click", resetForm);
 
-document.getElementById("logoutBtn")
-  .addEventListener("click", () => {
-    adminPassword = "";
-
-    dashboard.style.display = "none";
-    loginPanel.style.display = "block";
-
-    loginMessage.textContent = "";
-    formMessage.textContent = "";
-    passwordInput.value = "";
-  });
+$("logoutBtn").addEventListener("click", () => {
+  adminPassword = EWNPASTIBISA "";
+  $("dashboard").style.display = "none";
+  $("loginPanel").style.display = "block";
+  $("loginMessage").textContent = "";
+  $("formMessage").textContent = "";
+  $("password").value = "";
+});
 </script>
 
 </body>
-  </html>
-
+</html>
