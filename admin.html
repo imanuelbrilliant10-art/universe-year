@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universe Control — EWN</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+
+:root {
+  --navy: #101d2b;
+  --navy2: #1a2b3c;
+  --paper: #f1eee6;
+  --white: #faf9f5;
+  --gold: #b69a62;
+  --muted: #818987;
+  --line: #d8d2c6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: var(--paper);
+  padding: 22px 7%;
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+header a {
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px 90px;
+}
+
+.eyebrow {
+  color: #927640;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font: 500 clamp(36px, 6vw, 58px)/1.1 'Playfair Display', serif;
+}
+
+.subtitle {
+  color: #727a7a;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 550px;
+  margin-top: 18px;
+}
+
+.login {
+  max-width: 480px;
+  margin-top: 40px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 30px;
+}
+
+.login h2,
+.panel h2 {
+  font: 500 25px 'Playfair Display', serif;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #697171;
+  margin: 18px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  border: 1px solid #d4cec1;
+  background: #f8f6f0;
+  padding: 13px;
+  border-radius: 0;
+  font: 14px 'DM Sans', sans-serif;
+  color: var(--navy);
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--gold);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  border: 1px solid var(--navy);
+  padding: 13px 17px;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  font: 700 10px 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+button.primary {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+button:hover {
+  opacity: .82;
+}
+
+.login button {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.message {
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 15px;
+  color: #927640;
+  min-height: 18px;
+}
+
+.dashboard {
+  display: none;
+  margin-top: 45px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar h2 {
+  font: 500 29px 'Playfair Display', serif;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 22px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 27px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+.year-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.year-item {
+  padding: 19px;
+  border: 1px solid var(--line);
+  background: #f8f6f0;
+}
+
+.year-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.year-number {
+  font: 500 30px 'Playfair Display', serif;
+}
+
+.status {
+  color: #927640;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.year-item h3 {
+  font: 500 20px 'Playfair Display', serif;
+  margin-top: 10px;
+}
+
+.year-item p {
+  color: #707777;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+.item-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.item-actions button {
+  padding: 9px 11px;
+  font-size: 9px;
+}
+
+.empty {
+  color: #858b89;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.note {
+  color: #777f7e;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 20px;
+  border-left: 2px solid var(--gold);
+  padding-left: 13px;
+}
+
+@media(max-width:760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding-top: 38px;
+  }
+
+  .panel, .login {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">EWN / UNIVERSE CONTROL</div>
+  <a href="index.html">PUBLIC PAGE ↗</a>
+</header>
+
+<main>
+  <p class="eyebrow">ADMINISTRATION / EWN</p>
+  <h1>Universe<br>Control.</h1>
+  <p class="subtitle">
+    Manage the universe timeline. Add new years, edit existing
+    information, and publish eras to the public portal.
+  </p>
+
+  <section class="login" id="loginPanel">
+    <h2>Admin Access</h2>
+
+    <form id="loginForm">
+      <label for="password">Admin Password</label>
+      <input id="password" type="password"
+        placeholder="Enter your admin password"
+        autocomplete="current-password" required>
+
+      <button class="primary" type="submit">Enter Control</button>
+      <p class="message" id="loginMessage"></p>
+    </form>
+  </section>
+
+  <section class="dashboard" id="dashboard">
+    <div class="toolbar">
+      <h2>Registered Years</h2>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="workspace">
+      <section class="panel">
+        <h2 id="formTitle">Add Universe Year</h2>
+
+        <form id="yearForm">
+          <input type="hidden" id="editId">
+
+          <label for="year">Universe Year</label>
+          <input id="year" type="text"
+            placeholder="Example: 1964" required>
+
+          <label for="title">Era Name</label>
+          <input id="title" type="text"
+            placeholder="Example: The New Republic" required>
+
+          <label for="description">Description</label>
+          <textarea id="description"
+            placeholder="Describe this universe era..."
+            required></textarea>
+
+          <label for="status">Publication Status</label>
+          <select id="status">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+
+          <div class="form-actions">
+            <button class="primary" type="submit" id="saveBtn">
+              Save Year
+            </button>
+            <button type="button" id="resetBtn">Reset</button>
+          </div>
+
+          <p class="message" id="formMessage"></p>
+        </form>
+
+        <p class="note">
+          Published years akan muncul di halaman publik.
+          Draft hanya dapat dilihat melalui admin.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Universe Archive</h2>
+        <div class="year-list" id="yearList">
+          <p class="empty">Loading archive...</p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+const FUNCTION_URL =
+  "https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/bright-processor";
+
+const PUBLISHABLE_KEY =
+  "sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4";
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const formMessage = document.getElementById("formMessage");
+
+const yearForm = document.getElementById("yearForm");
+const yearList = document.getElementById("yearList");
+
+const passwordInput = document.getElementById("password");
+const editIdInput = document.getElementById("editId");
+const yearInput = document.getElementById("year");
+const titleInput = document.getElementById("title");
+const descriptionInput = document.getElementById("description");
+const statusInput = document.getElementById("status");
+
+let adminPassword = "";
+
+async function callAdmin(action, data = {}) {
+  const response = await fetch(FUNCTION_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": PUBLISHABLE_KEY,
+      "x-admin-password": adminPassword
+    },
+    body: JSON.stringify({ action, ...data })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error || "Request failed");
+  }
+
+  return result;
+}
+
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  adminPassword = passwordInput.value;
+  loginMessage.textContent = "Checking access...";
+
+  try {
+    await callAdmin("list");
+
+    loginPanel.style.display = "none";
+    dashboard.style.display = "block";
+    passwordInput.value = "";
+
+    await loadYears();
+  } catch (error) {
+    adminPassword = "";
+    loginMessage.textContent =
+      error.message || "Password salah atau server bermasalah.";
+  }
+});
+
+async function loadYears() {
+  yearList.innerHTML =
+    '<p class="empty">Loading archive...</p>';
+
+  try {
+    const result = await callAdmin("list");
+    renderYears(result.data || []);
+  } catch (error) {
+    yearList.innerHTML =
+      '<p class="empty">Gagal memuat data: ' +
+      escapeHTML(error.message) + '</p>';
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[char]));
+}
+
+function renderYears(years) {
+  yearList.innerHTML = "";
+
+  if (!years.length) {
+    yearList.innerHTML =
+      '<p class="empty">Belum ada universe year.</p>';
+    return;
+  }
+
+  years.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "year-item";
+
+    card.innerHTML = `
+      <div class="year-head">
+        <div class="year-number">${escapeHTML(item.year)}</div>
+        <div class="status">${escapeHTML(item.status)}</div>
+      </div>
+      <h3>${escapeHTML(item.title)}</h3>
+      <p>${escapeHTML(item.description)}</p>
+      <div class="item-actions">
+        <button data-action="edit">Edit</button>
+        <button data-action="toggle">
+          ${item.status === "published" ? "Unpublish" : "Publish"}
+        </button>
+        <button data-action="delete">Delete</button>
+      </div>
+    `;
+
+    card.querySelector('[data-action="edit"]')
+      .addEventListener("click", () => editYear(item));
+
+    card.querySelector('[data-action="toggle"]')
+      .addEventListener("click", () => toggleYear(item));
+
+    card.querySelector('[data-action="delete"]')
+      .addEventListener("click", () => deleteYear(item));
+
+    yearList.appendChild(card);
+  });
+}
+
+function editYear(item) {
+  editIdInput.value = item.id;
+  yearInput.value = item.year;
+  titleInput.value = item.title;
+  descriptionInput.value = item.description || "";
+  statusInput.value = item.status;
+
+  document.getElementById("formTitle").textContent =
+    "Edit Universe Year";
+
+  document.getElementById("saveBtn").textContent =
+    "Update Year";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetForm() {
+  yearForm.reset();
+  editIdInput.value = "";
+
+  document.getElementById("formTitle").textContent =
+    "Add Universe Year";
+
+  document.getElementById("saveBtn").textContent =
+    "Save Year";
+
+  formMessage.textContent = "";
+}
+
+yearForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const id = editIdInput.value;
+
+  const item = {
+    year: yearInput.value.trim(),
+    title: titleInput.value.trim(),
+    description: descriptionInput.value.trim(),
+    status: statusInput.value
+  };
+
+  formMessage.textContent = "Saving...";
+
+  try {
+    if (id) {
+      await callAdmin("update", { id, ...item });
+      formMessage.textContent = "Universe year updated.";
+    } else {
+      await callAdmin("add", item);
+      formMessage.textContent = "Universe year added.";
+    }
+
+    resetForm();
+    await loadYears();
+  } catch (error) {
+    formMessage.textContent = error.message;
+  }
+});
+
+async function toggleYear(item) {
+  const newStatus =
+    item.status === "published" ? "draft" : "published";
+
+  try {
+    await callAdmin("update", {
+      id: item.id,
+      year: item.year,
+      title: item.title,
+      description: item.description || "",
+      status: newStatus
+    });
+
+    await loadYears();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function deleteYear(item) {
+  if (!confirm("Hapus universe year " + item.year + "?")) return;
+
+  try {
+    await callAdmin("delete", { id: item.id });
+    await loadYears();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+document.getElementById("resetBtn")
+  .addEventListener("click", resetForm);
+
+document.getElementById("logoutBtn")
+  .addEventListener("click", () => {
+    adminPassword = "";
+    dashboard.style.display = "none";
+    loginPanel.style.display = "block";
+    loginMessage.textContent = "";
+  });
+</script>
+
+</body>
+</html>
