@@ -143,6 +143,11 @@ button:hover {
   opacity: .82;
 }
 
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
 .login button {
   width: 100%;
   margin-top: 22px;
@@ -154,6 +159,7 @@ button:hover {
   margin-top: 15px;
   color: #927640;
   min-height: 18px;
+  overflow-wrap: anywhere;
 }
 
 .dashboard {
@@ -184,6 +190,7 @@ button:hover {
   background: var(--white);
   border: 1px solid var(--line);
   padding: 27px;
+  min-width: 0;
 }
 
 .form-actions {
@@ -206,6 +213,7 @@ button:hover {
   padding: 19px;
   border: 1px solid var(--line);
   background: #f8f6f0;
+  min-width: 0;
 }
 
 .year-head {
@@ -217,6 +225,7 @@ button:hover {
 
 .year-number {
   font: 500 30px 'Playfair Display', serif;
+  overflow-wrap: anywhere;
 }
 
 .status {
@@ -229,6 +238,7 @@ button:hover {
 .year-item h3 {
   font: 500 20px 'Playfair Display', serif;
   margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
 .year-item p {
@@ -237,6 +247,7 @@ button:hover {
   line-height: 1.7;
   margin-top: 8px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .item-actions {
@@ -255,6 +266,7 @@ button:hover {
   color: #858b89;
   font-size: 13px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .note {
@@ -292,6 +304,7 @@ button:hover {
 <main>
   <p class="eyebrow">ADMINISTRATION / EWN</p>
   <h1>Universe<br>Control.</h1>
+
   <p class="subtitle">
     Manage the universe timeline. Add new years, edit existing
     information, and publish eras to the public portal.
@@ -302,11 +315,18 @@ button:hover {
 
     <form id="loginForm">
       <label for="password">Admin Password</label>
-      <input id="password" type="password"
+      <input
+        id="password"
+        type="password"
         placeholder="Enter your admin password"
-        autocomplete="current-password" required>
+        autocomplete="current-password"
+        required
+      >
 
-      <button class="primary" type="submit">Enter Control</button>
+      <button class="primary" id="loginBtn" type="submit">
+        Enter Control
+      </button>
+
       <p class="message" id="loginMessage"></p>
     </form>
   </section>
@@ -314,7 +334,7 @@ button:hover {
   <section class="dashboard" id="dashboard">
     <div class="toolbar">
       <h2>Registered Years</h2>
-      <button id="logoutBtn">Logout</button>
+      <button id="logoutBtn" type="button">Logout</button>
     </div>
 
     <div class="workspace">
@@ -325,17 +345,27 @@ button:hover {
           <input type="hidden" id="editId">
 
           <label for="year">Universe Year</label>
-          <input id="year" type="text"
-            placeholder="Example: 1964" required>
+          <input
+            id="year"
+            type="text"
+            placeholder="Example: 1964"
+            required
+          >
 
           <label for="title">Era Name</label>
-          <input id="title" type="text"
-            placeholder="Example: The New Republic" required>
+          <input
+            id="title"
+            type="text"
+            placeholder="Example: The New Republic"
+            required
+          >
 
           <label for="description">Description</label>
-          <textarea id="description"
+          <textarea
+            id="description"
             placeholder="Describe this universe era..."
-            required></textarea>
+            required
+          ></textarea>
 
           <label for="status">Publication Status</label>
           <select id="status">
@@ -347,7 +377,10 @@ button:hover {
             <button class="primary" type="submit" id="saveBtn">
               Save Year
             </button>
-            <button type="button" id="resetBtn">Reset</button>
+
+            <button type="button" id="resetBtn">
+              Reset
+            </button>
           </div>
 
           <p class="message" id="formMessage"></p>
@@ -361,8 +394,9 @@ button:hover {
 
       <section class="panel">
         <h2>Universe Archive</h2>
+
         <div class="year-list" id="yearList">
-          <p class="empty">Loading archive...</p>
+          <p class="empty">Login untuk memuat archive.</p>
         </div>
       </section>
     </div>
@@ -382,6 +416,9 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const formMessage = document.getElementById("formMessage");
 
+const loginBtn = document.getElementById("loginBtn");
+const saveBtn = document.getElementById("saveBtn");
+
 const yearForm = document.getElementById("yearForm");
 const yearList = document.getElementById("yearList");
 
@@ -395,20 +432,46 @@ const statusInput = document.getElementById("status");
 let adminPassword = "";
 
 async function callAdmin(action, data = {}) {
-  const response = await fetch(FUNCTION_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": PUBLISHABLE_KEY,
-      "x-admin-password": adminPassword
-    },
-    body: JSON.stringify({ action, ...data })
-  });
+  let response;
 
-  const result = await response.json();
+  try {
+    response = await fetch(FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + PUBLISHABLE_KEY,
+        "x-admin-password": adminPassword
+      },
+      body: JSON.stringify({
+        action,
+        ...data
+      })
+    });
+  } catch (error) {
+    throw new Error(
+      "Gagal menghubungi server. Periksa koneksi atau CORS Edge Function."
+    );
+  }
+
+  const responseText = await response.text();
+
+  let result = {};
+
+  try {
+    result = responseText ? JSON.parse(responseText) : {};
+  } catch {
+    result = {
+      error: responseText || "Server memberikan respons tidak valid."
+    };
+  }
 
   if (!response.ok) {
-    throw new Error(result.error || "Request failed");
+    throw new Error(
+      result.error ||
+      result.message ||
+      "Request gagal. Status: " + response.status
+    );
   }
 
   return result;
@@ -419,19 +482,23 @@ loginForm.addEventListener("submit", async event => {
 
   adminPassword = passwordInput.value;
   loginMessage.textContent = "Checking access...";
+  loginBtn.disabled = true;
 
   try {
     await callAdmin("list");
 
     loginPanel.style.display = "none";
     dashboard.style.display = "block";
+
     passwordInput.value = "";
+    loginMessage.textContent = "";
 
     await loadYears();
   } catch (error) {
     adminPassword = "";
-    loginMessage.textContent =
-      error.message || "Password salah atau server bermasalah.";
+    loginMessage.textContent = error.message;
+  } finally {
+    loginBtn.disabled = false;
   }
 });
 
@@ -445,7 +512,8 @@ async function loadYears() {
   } catch (error) {
     yearList.innerHTML =
       '<p class="empty">Gagal memuat data: ' +
-      escapeHTML(error.message) + '</p>';
+      escapeHTML(error.message) +
+      '</p>';
   }
 }
 
@@ -474,17 +542,26 @@ function renderYears(years) {
 
     card.innerHTML = `
       <div class="year-head">
-        <div class="year-number">${escapeHTML(item.year)}</div>
-        <div class="status">${escapeHTML(item.status)}</div>
+        <div class="year-number">
+          ${escapeHTML(item.year)}
+        </div>
+        <div class="status">
+          ${escapeHTML(item.status)}
+        </div>
       </div>
+
       <h3>${escapeHTML(item.title)}</h3>
+
       <p>${escapeHTML(item.description)}</p>
+
       <div class="item-actions">
-        <button data-action="edit">Edit</button>
-        <button data-action="toggle">
+        <button type="button" data-action="edit">Edit</button>
+
+        <button type="button" data-action="toggle">
           ${item.status === "published" ? "Unpublish" : "Publish"}
         </button>
-        <button data-action="delete">Delete</button>
+
+        <button type="button" data-action="delete">Delete</button>
       </div>
     `;
 
@@ -511,10 +588,12 @@ function editYear(item) {
   document.getElementById("formTitle").textContent =
     "Edit Universe Year";
 
-  document.getElementById("saveBtn").textContent =
-    "Update Year";
+  saveBtn.textContent = "Update Year";
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 function resetForm() {
@@ -524,9 +603,7 @@ function resetForm() {
   document.getElementById("formTitle").textContent =
     "Add Universe Year";
 
-  document.getElementById("saveBtn").textContent =
-    "Save Year";
-
+  saveBtn.textContent = "Save Year";
   formMessage.textContent = "";
 }
 
@@ -543,13 +620,19 @@ yearForm.addEventListener("submit", async event => {
   };
 
   formMessage.textContent = "Saving...";
+  saveBtn.disabled = true;
 
   try {
     if (id) {
-      await callAdmin("update", { id, ...item });
+      await callAdmin("update", {
+        id,
+        ...item
+      });
+
       formMessage.textContent = "Universe year updated.";
     } else {
       await callAdmin("add", item);
+
       formMessage.textContent = "Universe year added.";
     }
 
@@ -557,6 +640,8 @@ yearForm.addEventListener("submit", async event => {
     await loadYears();
   } catch (error) {
     formMessage.textContent = error.message;
+  } finally {
+    saveBtn.disabled = false;
   }
 });
 
@@ -580,10 +665,15 @@ async function toggleYear(item) {
 }
 
 async function deleteYear(item) {
-  if (!confirm("Hapus universe year " + item.year + "?")) return;
+  if (!confirm("Hapus universe year " + item.year + "?")) {
+    return;
+  }
 
   try {
-    await callAdmin("delete", { id: item.id });
+    await callAdmin("delete", {
+      id: item.id
+    });
+
     await loadYears();
   } catch (error) {
     alert(error.message);
@@ -596,11 +686,16 @@ document.getElementById("resetBtn")
 document.getElementById("logoutBtn")
   .addEventListener("click", () => {
     adminPassword = "";
+
     dashboard.style.display = "none";
     loginPanel.style.display = "block";
+
     loginMessage.textContent = "";
+    formMessage.textContent = "";
+    passwordInput.value = "";
   });
 </script>
 
 </body>
-</html>
+  </html>
+
