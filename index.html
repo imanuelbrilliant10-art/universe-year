@@ -25,7 +25,9 @@
   box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--paper);
@@ -144,7 +146,9 @@ body {
   z-index: 1;
 }
 
-.text-link span { font-size: 17px; }
+.text-link span {
+  font-size: 17px;
+}
 
 .intro {
   padding: 110px 12%;
@@ -239,7 +243,7 @@ body {
   padding: 12px 17px;
   font-size: 10px;
   letter-spacing: 2px;
-  margin-bottom: 25px;
+  margin: 25px 0;
 }
 
 .coming > p:last-child {
@@ -247,6 +251,95 @@ body {
   color: #aeb7bb;
   font-size: 13px;
   line-height: 1.9;
+}
+
+.voting-list {
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.18);
+}
+
+.voting-card {
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+}
+
+.voting-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.voting-card p {
+  color: #aeb7bb;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.voting-status {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+.timeline-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 17px;
+  margin-top: 10px;
+  background: rgba(255,255,255,.04);
+  color: var(--paper);
+  border: 1px solid rgba(255,255,255,.18);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.timeline-option:hover {
+  border-color: var(--gold);
+  background: rgba(182,154,98,.08);
+}
+
+.timeline-option:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.timeline-result {
+  margin-top: 18px;
+}
+
+.timeline-result-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #c0c5c6;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.timeline-result-bar {
+  height: 5px;
+  background: rgba(255,255,255,.12);
+  margin-bottom: 18px;
+}
+
+.timeline-result-fill {
+  height: 100%;
+  background: var(--gold);
+}
+
+.voting-message {
+  color: #c0c5c6;
+  font-size: 12px;
+  margin-top: 15px;
 }
 
 footer {
@@ -272,7 +365,9 @@ footer {
     height: 72px;
   }
 
-  .header-label { display: none; }
+  .header-label {
+    display: none;
+  }
 
   .hero {
     min-height: 570px;
@@ -290,11 +385,17 @@ footer {
     gap: 15px;
   }
 
-  .year-card-number { font-size: 26px; }
+  .year-card-number {
+    font-size: 26px;
+  }
 
-  .year-card h3 { font-size: 20px; }
+  .year-card h3 {
+    font-size: 20px;
+  }
 
-  .coming { padding: 85px 8%; }
+  .coming {
+    padding: 85px 8%;
+  }
 
   footer {
     padding: 28px 6%;
@@ -358,14 +459,19 @@ footer {
   </div>
 </section>
 
-<section class="coming">
+<section class="coming" id="selectionCenter">
   <p class="eyebrow">03 / SELECTION CENTER</p>
-  <h2>The next era<br>begins soon.</h2>
-  <span class="coming-label">SELECTION — COMING SOON</span>
+  <h2>Choose the era.<br>Shape the world.</h2>
+  <span class="coming-label">TIMELINE VOTING</span>
   <p>
-    Sistem pemilihan universe year belum dibuka.
-    Informasi lebih lanjut akan diumumkan oleh administrasi EWN.
+    Tentukan era yang akan menjadi latar perjalanan negara-negara
+    dalam Era of World Nations. Pilih timeline yang menurutmu
+    paling menarik untuk dijalankan.
   </p>
+
+  <div id="timelineVotingList" class="voting-list">
+    <p class="loading">Memuat pemilihan timeline...</p>
+  </div>
 </section>
 
 </main>
@@ -379,12 +485,19 @@ footer {
 import { createClient } from
 "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-const supabase = createClient(
-  "https://khpbsctojblclxcrcfqk.supabase.co",
-  "sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4"
-);
+const SUPABASE_URL =
+  "https://khpbsctojblclxcrcfqk.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4";
+
+const VOTING_API =
+  "https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/timeline-voting";
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const yearList = document.getElementById("yearList");
+const votingList = document.getElementById("timelineVotingList");
 
 async function loadYears() {
   const { data, error } = await supabase
@@ -430,9 +543,179 @@ async function loadYears() {
   });
 }
 
+function getVoterToken() {
+  let token = localStorage.getItem("uy_voter_token");
+
+  if (!token) {
+    token = crypto.randomUUID();
+    localStorage.setItem("uy_voter_token", token);
+  }
+
+  return token;
+}
+
+async function votingRequest(action, data = {}) {
+  const response = await fetch(VOTING_API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY
+    },
+    body: JSON.stringify({ action, ...data })
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(result.error || "Permintaan voting gagal.");
+  }
+
+  return result;
+}
+
+function formatVotingDate(value) {
+  return new Date(value).toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
+function escapeVotingText(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
+}
+
+async function loadTimelineVotings() {
+  votingList.innerHTML =
+    '<p class="loading">Memuat pemilihan timeline...</p>';
+
+  try {
+    const result = await votingRequest("public:list");
+    const votings = result.votings || [];
+
+    if (!votings.length) {
+      votingList.innerHTML =
+        '<p class="loading">Belum ada pemilihan timeline yang dibuka.</p>';
+      return;
+    }
+
+    votingList.innerHTML = votings.map(voting => {
+      const status = voting.status;
+      const options = voting.options || [];
+
+      const totalVotes = options.reduce(
+        (sum, option) => sum + (option.votes || 0),
+        0
+      );
+
+      let statusText = "SEGERA DIBUKA";
+
+      if (status === "open") {
+        statusText = "VOTING BERLANGSUNG";
+      }
+
+      if (status === "closed") {
+        statusText = "VOTING DITUTUP";
+      }
+
+      const optionHTML = options.map(option => {
+        if (status === "closed") {
+          const votes = option.votes || 0;
+
+          const percentage = totalVotes
+            ? Math.round(votes / totalVotes * 100)
+            : 0;
+
+          return `
+            <div class="timeline-result">
+              <div class="timeline-result-label">
+                <span>${escapeVotingText(option.name)}</span>
+                <strong>${percentage}% · ${votes} suara</strong>
+              </div>
+              <div class="timeline-result-bar">
+                <div class="timeline-result-fill"
+                  style="width:${percentage}%"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (status === "open") {
+          return `
+            <button class="timeline-option"
+              onclick="submitTimelineVote('${voting.id}','${option.id}')">
+              ${escapeVotingText(option.name)} <span>↗</span>
+            </button>
+          `;
+        }
+
+        return `
+          <div class="timeline-option" style="cursor:default">
+            ${escapeVotingText(option.name)}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="voting-card">
+          <span class="voting-status">${statusText}</span>
+          <h3>${escapeVotingText(voting.title)}</h3>
+          <p>${escapeVotingText(voting.description || "")}</p>
+          <p>
+            Dibuka: ${formatVotingDate(voting.starts_at)}<br>
+            Ditutup: ${formatVotingDate(voting.ends_at)}
+          </p>
+          ${optionHTML}
+          ${status === "closed"
+            ? `<p class="voting-message">Total suara: ${totalVotes}</p>`
+            : ""}
+          <p class="voting-message" id="vote-message-${voting.id}"></p>
+        </article>
+      `;
+    }).join("");
+
+  } catch (error) {
+    votingList.innerHTML =
+      '<p class="loading">Voting belum dapat dimuat. Coba refresh halaman.</p>';
+    console.error(error);
+  }
+}
+
+async function submitTimelineVote(votingId, optionId) {
+  const message = document.getElementById("vote-message-" + votingId);
+
+  if (!confirm("Kirim pilihan timeline ini?")) {
+    return;
+  }
+
+  message.textContent = "Mengirim suara...";
+
+  try {
+    await votingRequest("public:vote", {
+      voting_id: votingId,
+      option_id: optionId,
+      voter_token: getVoterToken()
+    });
+
+    message.textContent = "Suara berhasil dikirim. Terima kasih!";
+    await loadTimelineVotings();
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
+window.submitTimelineVote = submitTimelineVote;
+
 loadYears();
+loadTimelineVotings();
 </script>
 
 </body>
-                                          </html>
-
+</html>
