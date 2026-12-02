@@ -269,10 +269,112 @@ button:hover{opacity:.82}
   padding-left:13px;
 }
 
+.voting-section{
+  margin-top:55px;
+}
+
+.voting-workspace{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:22px;
+}
+
+.option-input{
+  margin-top:10px;
+}
+
+.option-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:10px;
+}
+
+.option-actions button{
+  padding:9px 12px;
+}
+
+.voting-list{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.voting-item{
+  padding:20px;
+  border:1px solid var(--line);
+  background:#f8f6f0;
+}
+
+.voting-item h3{
+  font:500 22px 'Playfair Display',serif;
+  overflow-wrap:anywhere;
+}
+
+.voting-item p{
+  color:#707777;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:9px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.voting-meta{
+  color:#927640;
+  font-size:10px;
+  letter-spacing:1px;
+  margin-top:12px;
+  text-transform:uppercase;
+}
+
+.voting-choice{
+  margin-top:15px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+}
+
+.voting-choice-name{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.voting-bar{
+  height:5px;
+  background:#ded9ce;
+  margin-bottom:12px;
+}
+
+.voting-bar-fill{
+  height:100%;
+  background:var(--gold);
+}
+
+.voting-item .item-actions{
+  margin-top:17px;
+}
+
+.voting-message{
+  color:#927640;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+  overflow-wrap:anywhere;
+}
+
 @media(max-width:760px){
-  .workspace{grid-template-columns:1fr}
+  .workspace,
+  .voting-workspace{
+    grid-template-columns:1fr;
+  }
+
   main{padding-top:38px}
+
   .panel,.login{padding:22px}
+
+  .voting-section{margin-top:40px}
 }
 </style>
 </head>
@@ -290,7 +392,8 @@ button:hover{opacity:.82}
 
   <p class="subtitle">
     Manage the universe timeline. Add new years, edit existing
-    information, and publish eras to the public portal.
+    information, publish eras to the public portal, and manage
+    timeline elections.
   </p>
 
   <section class="login" id="loginPanel">
@@ -363,12 +466,88 @@ button:hover{opacity:.82}
         </div>
       </section>
     </div>
+
+    <section class="voting-section">
+      <div class="toolbar">
+        <h2>Timeline Voting</h2>
+        <button type="button" id="refreshVotingBtn">Refresh</button>
+      </div>
+
+      <div class="voting-workspace">
+        <section class="panel">
+          <h2>Create Timeline Voting</h2>
+
+          <form id="votingForm">
+            <label for="votingTitle">Voting Title</label>
+            <input
+              id="votingTitle"
+              type="text"
+              placeholder="Example: Timeline Selection"
+              required
+            >
+
+            <label for="votingDescription">Description</label>
+            <textarea
+              id="votingDescription"
+              placeholder="Explain what members are voting for..."
+              required
+            ></textarea>
+
+            <label for="votingStart">Start Date and Time</label>
+            <input id="votingStart" type="datetime-local" required>
+
+            <label for="votingEnd">Closing Date and Time</label>
+            <input id="votingEnd" type="datetime-local" required>
+
+            <label>Timeline Options</label>
+            <div id="votingOptions">
+              <input class="option-input" type="text" placeholder="Timeline option 1" required>
+              <input class="option-input" type="text" placeholder="Timeline option 2" required>
+            </div>
+
+            <div class="option-actions">
+              <button type="button" id="addOptionBtn">Add Option +</button>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary" type="submit" id="createVotingBtn">
+                Create Voting
+              </button>
+              <button type="button" id="resetVotingBtn">
+                Reset
+              </button>
+            </div>
+
+            <p class="message" id="votingFormMessage"></p>
+          </form>
+
+          <p class="note">
+            Voting akan tampil di halaman publik sesuai waktu mulai
+            dan status yang ditetapkan. Pastikan waktu penutupan
+            lebih akhir daripada waktu mulai.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Voting Archive</h2>
+
+          <div class="voting-list" id="adminVotingList">
+            <p class="empty">Login untuk memuat voting archive.</p>
+          </div>
+
+          <p class="message" id="votingArchiveMessage"></p>
+        </section>
+      </div>
+    </section>
   </section>
 </main>
 
 <script>
 const FUNCTION_URL =
   "https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/bright-processor";
+
+const VOTING_URL =
+  "https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/timeline-voting";
 
 const PUBLISHABLE_KEY =
   "sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4";
@@ -377,8 +556,8 @@ const $ = id => document.getElementById(id);
 
 let adminPassword = "";
 let yearsCache = [];
+let votingsCache = [];
 
-/* Call Supabase Edge Function */
 async function callAdmin(action, data = {}) {
   let response;
 
@@ -390,12 +569,9 @@ async function callAdmin(action, data = {}) {
         "apikey": PUBLISHABLE_KEY,
         "x-admin-password": adminPassword
       },
-      body: JSON.stringify({
-        action,
-        ...data
-      })
+      body: JSON.stringify({ action, ...data })
     });
-  } catch (error) {
+  } catch {
     throw new Error(
       "Gagal terhubung. Periksa koneksi, CORS, dan URL function."
     );
@@ -410,7 +586,7 @@ async function callAdmin(action, data = {}) {
     result = { error: text };
   }
 
-  if (!response.ok) {
+  if (!response.ok || result.error) {
     throw new Error(
       result.error ||
       result.message ||
@@ -418,14 +594,49 @@ async function callAdmin(action, data = {}) {
     );
   }
 
-  if (result.error) {
-    throw new Error(result.error);
+  return result;
+}
+
+async function callVotingAdmin(action, data = {}) {
+  let response;
+
+  try {
+    response = await fetch(VOTING_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + PUBLISHABLE_KEY,
+        "x-admin-password": adminPassword
+      },
+      body: JSON.stringify({ action, ...data })
+    });
+  } catch {
+    throw new Error(
+      "Gagal terhubung ke Timeline Voting. Periksa URL function dan CORS."
+    );
+  }
+
+  const text = await response.text();
+  let result = {};
+
+  try {
+    result = text ? JSON.parse(text) : {};
+  } catch {
+    result = { error: text };
+  }
+
+  if (!response.ok || result.error) {
+    throw new Error(
+      result.error ||
+      result.message ||
+      "Voting request gagal dengan status " + response.status
+    );
   }
 
   return result;
 }
 
-/* Handle different list response formats */
 function extractYears(result) {
   if (Array.isArray(result)) return result;
   if (Array.isArray(result.data)) return result.data;
@@ -434,7 +645,14 @@ function extractYears(result) {
   return [];
 }
 
-/* Escape text before inserting into HTML */
+function extractVotings(result) {
+  if (Array.isArray(result)) return result;
+  if (Array.isArray(result.votings)) return result.votings;
+  if (Array.isArray(result.data)) return result.data;
+  if (Array.isArray(result.records)) return result.records;
+  return [];
+}
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -445,7 +663,21 @@ function escapeHTML(value) {
   }[char]));
 }
 
+function formatDate(value) {
+  if (!value) return "-";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return value;
+
+  return date.toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+}
+
 /* LOGIN */
+
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -461,18 +693,18 @@ $("loginForm").addEventListener("submit", async event => {
   $("loginBtn").disabled = true;
 
   try {
-    // One list request checks access and loads the archive.
     const result = await callAdmin("list");
 
     yearsCache = extractYears(result);
 
-    // Show dashboard immediately after successful response.
     $("loginPanel").style.display = "none";
     $("dashboard").style.display = "block";
     $("password").value = "";
     $("loginMessage").textContent = "";
 
     renderYears(yearsCache);
+
+    await loadVotings();
   } catch (error) {
     adminPassword = "";
     $("loginMessage").textContent = error.message;
@@ -481,7 +713,8 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 
-/* LOAD ARCHIVE */
+/* UNIVERSE YEARS */
+
 async function loadYears() {
   $("yearList").innerHTML =
     '<p class="empty">Loading archive...</p>';
@@ -496,7 +729,6 @@ async function loadYears() {
   }
 }
 
-/* RENDER ARCHIVE */
 function renderYears(years) {
   $("yearList").innerHTML = "";
 
@@ -541,7 +773,6 @@ function renderYears(years) {
   });
 }
 
-/* EDIT */
 function editYear(item) {
   $("editId").value = item.id;
   $("year").value = item.year ?? "";
@@ -553,13 +784,9 @@ function editYear(item) {
   $("saveBtn").textContent = "Update Year";
   $("formMessage").textContent = "";
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* RESET FORM */
 function resetForm() {
   $("yearForm").reset();
   $("editId").value = "";
@@ -568,7 +795,6 @@ function resetForm() {
   $("formMessage").textContent = "";
 }
 
-/* ADD / UPDATE */
 $("yearForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -582,7 +808,8 @@ $("yearForm").addEventListener("submit", async event => {
   };
 
   if (!item.year || !item.title || !item.description) {
-    $("formMessage").textContent = "Lengkapi semua kolom terlebih dahulu.";
+    $("formMessage").textContent =
+      "Lengkapi semua kolom terlebih dahulu.";
     return;
   }
 
@@ -591,15 +818,10 @@ $("yearForm").addEventListener("submit", async event => {
 
   try {
     if (id) {
-      await callAdmin("update", {
-        id,
-        ...item
-      });
-
+      await callAdmin("update", { id, ...item });
       $("formMessage").textContent = "Universe year updated.";
     } else {
       await callAdmin("add", item);
-
       $("formMessage").textContent = "Universe year added.";
     }
 
@@ -612,7 +834,6 @@ $("yearForm").addEventListener("submit", async event => {
   }
 });
 
-/* PUBLISH / UNPUBLISH */
 async function toggleYear(item) {
   const newStatus =
     item.status === "published" ? "draft" : "published";
@@ -632,7 +853,6 @@ async function toggleYear(item) {
   }
 }
 
-/* DELETE */
 async function deleteYear(item) {
   const confirmed = confirm(
     "Hapus universe year " + item.year + "?"
@@ -641,33 +861,79 @@ async function deleteYear(item) {
   if (!confirmed) return;
 
   try {
-    await callAdmin("delete", {
-      id: item.id
-    });
-
+    await callAdmin("delete", { id: item.id });
     await loadYears();
   } catch (error) {
     alert(error.message);
   }
 }
 
-/* BUTTONS */
-$("resetBtn").addEventListener("click", resetForm);
+/* TIMELINE VOTING OPTIONS */
 
-$("logoutBtn").addEventListener("click", () => {
-  adminPassword = "";
-  yearsCache = [];
+function addVotingOption(value = "") {
+  const input = document.createElement("input");
 
-  $("dashboard").style.display = "none";
-  $("loginPanel").style.display = "block";
+  input.type = "text";
+  input.className = "option-input";
+  input.placeholder = "Timeline option";
+  input.value = value;
+  input.required = true;
 
-  $("loginMessage").textContent = "";
-  $("formMessage").textContent = "";
-  $("password").value = "";
+  $("votingOptions").appendChild(input);
+}
 
-  resetForm();
+$("addOptionBtn").addEventListener("click", () => {
+  addVotingOption();
 });
-</script>
 
-</body>
-</html>
+function resetVotingForm() {
+  $("votingForm").reset();
+  $("votingOptions").innerHTML = "";
+
+  addVotingOption();
+  addVotingOption();
+
+  $("votingFormMessage").textContent = "";
+}
+
+$("resetVotingBtn").addEventListener("click", resetVotingForm);
+
+/* CREATE TIMELINE VOTING */
+
+$("votingForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const title = $("votingTitle").value.trim();
+  const description = $("votingDescription").value.trim();
+  const startsAt = $("votingStart").value;
+  const endsAt = $("votingEnd").value;
+
+  const options = Array.from(
+    $("votingOptions").querySelectorAll("input")
+  ).map(input => input.value.trim()).filter(Boolean);
+
+  if (options.length < 2) {
+    $("votingFormMessage").textContent =
+      "Voting harus memiliki minimal dua pilihan timeline.";
+    return;
+  }
+
+  const startDate = new Date(startsAt);
+  const endDate = new Date(endsAt);
+
+  if (
+    !startsAt ||
+    !endsAt ||
+    Number.isNaN(startDate.getTime()) ||
+    Number.isNaN(endDate.getTime()) ||
+    endDate <= startDate
+  ) {
+    $("votingFormMessage").textContent =
+      "Waktu penutupan harus lebih akhir daripada waktu mulai.";
+    return;
+  }
+
+  const payload = {
+    title,
+    description,
+    starts_at: startDate.to
