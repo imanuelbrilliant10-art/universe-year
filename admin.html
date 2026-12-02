@@ -5,414 +5,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Universe Control — EWN</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-
-:root {
-  --navy:#101d2b;
-  --paper:#f1eee6;
-  --white:#faf9f5;
-  --gold:#b69a62;
-  --muted:#777f7e;
-  --line:#d8d2c6;
-}
-
+:root{--navy:#101d2b;--paper:#f1eee6;--white:#faf9f5;--gold:#b69a62;--muted:#777f7e;--line:#d8d2c6}
 *{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  background:var(--paper);
-  color:var(--navy);
-  font-family:'DM Sans',sans-serif;
-}
-
-header{
-  background:var(--navy);
-  color:var(--paper);
-  padding:22px 7%;
-  border-bottom:2px solid var(--gold);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.brand{
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:2px;
-}
-
-header a{
-  color:var(--paper);
-  text-decoration:none;
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:55px 22px 90px;
-}
-
-.eyebrow{
-  color:#927640;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:3px;
-  margin-bottom:16px;
-}
-
-h1{
-  font:500 clamp(36px,6vw,58px)/1.1 'Playfair Display',serif;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
-  max-width:550px;
-  margin-top:18px;
-}
-
-.login{
-  max-width:480px;
-  margin-top:40px;
-  background:var(--white);
-  border:1px solid var(--line);
-  padding:30px;
-}
-
-.login h2,.panel h2{
-  font:500 25px 'Playfair Display',serif;
-  margin-bottom:22px;
-}
-
-label{
-  display:block;
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:#697171;
-  margin:18px 0 8px;
-}
-
-input,textarea,select{
-  width:100%;
-  border:1px solid #d4cec1;
-  background:#f8f6f0;
-  padding:13px;
-  border-radius:0;
-  font:14px 'DM Sans',sans-serif;
-  color:var(--navy);
-  outline:none;
-}
-
-input:focus,textarea:focus,select:focus{
-  border-color:var(--gold);
-}
-
-textarea{
-  min-height:110px;
-  resize:vertical;
-}
-
-button{
-  border:1px solid var(--navy);
-  padding:13px 17px;
-  background:transparent;
-  color:var(--navy);
-  cursor:pointer;
-  font:700 10px 'DM Sans',sans-serif;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-button.primary{
-  background:var(--navy);
-  color:var(--paper);
-}
-
-button:disabled{
-  opacity:.5;
-  cursor:wait;
-}
-
+body{background:var(--paper);color:var(--navy);font-family:'DM Sans',sans-serif}
+header{background:var(--navy);color:var(--paper);padding:22px 7%;border-bottom:2px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:12px;font-weight:700;letter-spacing:2px}
+header a{color:var(--paper);text-decoration:none;font-size:11px;letter-spacing:1px}
+main{max-width:1100px;margin:auto;padding:55px 22px 90px}
+.eyebrow{color:#927640;font-size:10px;font-weight:700;letter-spacing:3px;margin-bottom:16px}
+h1{font:500 clamp(36px,6vw,58px)/1.1 'Playfair Display',serif}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.8;max-width:550px;margin-top:18px}
+.login{max-width:480px;margin-top:40px;background:var(--white);border:1px solid var(--line);padding:30px}
+.login h2,.panel h2{font:500 25px 'Playfair Display',serif;margin-bottom:22px}
+label{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#697171;margin:18px 0 8px}
+input,textarea,select{width:100%;border:1px solid #d4cec1;background:#f8f6f0;padding:13px;border-radius:0;font:14px 'DM Sans',sans-serif;color:var(--navy);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+button{border:1px solid var(--navy);padding:13px 17px;background:transparent;color:var(--navy);cursor:pointer;font:700 10px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+button.primary{background:var(--navy);color:var(--paper)}
+button:disabled{opacity:.5;cursor:wait}
 button:hover{opacity:.82}
-
-.login button{
-  width:100%;
-  margin-top:22px;
-}
-
-.message{
-  font-size:12px;
-  line-height:1.7;
-  margin-top:15px;
-  color:#927640;
-  min-height:18px;
-  overflow-wrap:anywhere;
-}
-
-.dashboard{
-  display:none;
-  margin-top:45px;
-}
-
-.toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:20px;
-  flex-wrap:wrap;
-}
-
-.toolbar h2{
-  font:500 29px 'Playfair Display',serif;
-}
-
-.workspace{
-  display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:22px;
-}
-
-.panel{
-  background:var(--white);
-  border:1px solid var(--line);
-  padding:27px;
-  min-width:0;
-}
-
-.form-actions{
-  display:flex;
-  gap:10px;
-  margin-top:22px;
-}
-
+.login button{width:100%;margin-top:22px}
+.message{font-size:12px;line-height:1.7;margin-top:15px;color:#927640;min-height:18px;overflow-wrap:anywhere}
+.dashboard{display:none;margin-top:45px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+.toolbar h2{font:500 29px 'Playfair Display',serif}
+.workspace,.voting-workspace{display:grid;grid-template-columns:1fr 1.1fr;gap:22px}
+.panel{background:var(--white);border:1px solid var(--line);padding:27px;min-width:0}
+.form-actions{display:flex;gap:10px;margin-top:22px}
 .form-actions button{flex:1}
-
-.year-list{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
-.year-item{
-  padding:19px;
-  border:1px solid var(--line);
-  background:#f8f6f0;
-  min-width:0;
-}
-
-.year-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-
-.year-number{
-  font:500 30px 'Playfair Display',serif;
-  overflow-wrap:anywhere;
-}
-
-.status{
-  color:#927640;
-  font-size:10px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-}
-
-.year-item h3{
-  font:500 20px 'Playfair Display',serif;
-  margin-top:10px;
-  overflow-wrap:anywhere;
-}
-
-.year-item p{
-  color:#707777;
-  font-size:12px;
-  line-height:1.7;
-  margin-top:8px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.item-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-
-.item-actions button{
-  padding:9px 11px;
-  font-size:9px;
-}
-
-.empty{
-  color:#858b89;
-  font-size:13px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-}
-
-.note{
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-  margin-top:20px;
-  border-left:2px solid var(--gold);
-  padding-left:13px;
-}
-
-.voting-section{
-  margin-top:55px;
-}
-
-.voting-workspace{
-  display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:22px;
-}
-
-.option-input{
-  margin-top:10px;
-}
-
-.option-actions{
-  display:flex;
-  justify-content:flex-end;
-  margin-top:10px;
-}
-
-.option-actions button{
-  padding:9px 12px;
-}
-
-.voting-list{
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
-
-.voting-item{
-  padding:20px;
-  border:1px solid var(--line);
-  background:#f8f6f0;
-}
-
-.voting-item h3{
-  font:500 22px 'Playfair Display',serif;
-  overflow-wrap:anywhere;
-}
-
-.voting-item p{
-  color:#707777;
-  font-size:12px;
-  line-height:1.8;
-  margin-top:9px;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.voting-meta{
-  color:#927640;
-  font-size:10px;
-  letter-spacing:1px;
-  margin-top:12px;
-  text-transform:uppercase;
-}
-
-.voting-choice{
-  margin-top:15px;
-  padding-top:13px;
-  border-top:1px solid var(--line);
-}
-
-.voting-choice-name{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  font-size:12px;
-  margin-bottom:7px;
-}
-
-.voting-bar{
-  height:5px;
-  background:#ded9ce;
-  margin-bottom:12px;
-}
-
-.voting-bar-fill{
-  height:100%;
-  background:var(--gold);
-}
-
-.voting-item .item-actions{
-  margin-top:17px;
-}
-
-.voting-message{
-  color:#927640;
-  font-size:12px;
-  line-height:1.7;
-  margin-top:15px;
-  overflow-wrap:anywhere;
-}
-
-@media(max-width:760px){
-  .workspace,
-  .voting-workspace{
-    grid-template-columns:1fr;
-  }
-
-  main{padding-top:38px}
-
-  .panel,.login{padding:22px}
-
-  .voting-section{margin-top:40px}
-}
+.year-list,.voting-list{display:flex;flex-direction:column;gap:12px}
+.year-item,.voting-item{padding:19px;border:1px solid var(--line);background:#f8f6f0;min-width:0}
+.year-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.year-number{font:500 30px 'Playfair Display',serif;overflow-wrap:anywhere}
+.status,.voting-meta{color:#927640;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.year-item h3{font:500 20px 'Playfair Display',serif;margin-top:10px;overflow-wrap:anywhere}
+.year-item p,.voting-item p{color:#707777;font-size:12px;line-height:1.7;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.item-actions button{padding:9px 11px;font-size:9px}
+.empty{color:#858b89;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:11px;line-height:1.8;margin-top:20px;border-left:2px solid var(--gold);padding-left:13px}
+.voting-section{margin-top:55px}
+.option-input{margin-top:10px}
+.option-actions{display:flex;justify-content:flex-end;margin-top:10px}
+.option-actions button{padding:9px 12px}
+.voting-item h3{font:500 22px 'Playfair Display',serif;overflow-wrap:anywhere}
+.voting-meta{margin-top:12px}
+.voting-choice{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.voting-choice-name{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px}
+.voting-bar{height:5px;background:#ded9ce;margin-bottom:12px}
+.voting-bar-fill{height:100%;background:var(--gold)}
+.voting-item .item-actions{margin-top:17px}
+.voting-message{color:#927640;font-size:12px;line-height:1.7;margin-top:15px;overflow-wrap:anywhere}
+@media(max-width:760px){.workspace,.voting-workspace{grid-template-columns:1fr}main{padding-top:38px}.panel,.login{padding:22px}.voting-section{margin-top:40px}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="brand">EWN / UNIVERSE CONTROL</div>
   <a href="index.html">PUBLIC PAGE ↗</a>
 </header>
-
 <main>
   <p class="eyebrow">ADMINISTRATION / EWN</p>
   <h1>Universe<br>Control.</h1>
-
-  <p class="subtitle">
-    Manage the universe timeline. Add new years, edit existing
-    information, publish eras to the public portal, and manage
-    timeline elections.
-  </p>
+  <p class="subtitle">Manage the universe timeline. Add new years, edit existing information, publish eras to the public portal, and manage timeline elections.</p>
 
   <section class="login" id="loginPanel">
     <h2>Admin Access</h2>
-
     <form id="loginForm">
       <label for="password">Admin Password</label>
-      <input
-        id="password"
-        type="password"
-        placeholder="Enter your admin password"
-        autocomplete="current-password"
-        required
-      >
-
-      <button class="primary" id="loginBtn" type="submit">
-        Enter Control
-      </button>
-
+      <input id="password" type="password" placeholder="Enter your admin password" autocomplete="current-password" required>
+      <button class="primary" id="loginBtn" type="submit">Enter Control</button>
       <p class="message" id="loginMessage"></p>
     </form>
   </section>
@@ -426,44 +91,28 @@ button:hover{opacity:.82}
     <div class="workspace">
       <section class="panel">
         <h2 id="formTitle">Add Universe Year</h2>
-
         <form id="yearForm">
           <input type="hidden" id="editId">
-
           <label for="year">Universe Year</label>
           <input id="year" type="text" placeholder="Example: 1964" required>
-
           <label for="title">Era Name</label>
           <input id="title" type="text" placeholder="Example: The New Republic" required>
-
           <label for="description">Description</label>
           <textarea id="description" placeholder="Describe this universe era..." required></textarea>
-
           <label for="status">Publication Status</label>
-          <select id="status">
-            <option value="draft">Draft</option>
-            <option value="published">Published</option>
-          </select>
-
+          <select id="status"><option value="draft">Draft</option><option value="published">Published</option></select>
           <div class="form-actions">
             <button class="primary" type="submit" id="saveBtn">Save Year</button>
             <button type="button" id="resetBtn">Reset</button>
           </div>
-
           <p class="message" id="formMessage"></p>
         </form>
-
-        <p class="note">
-          Published years akan muncul di halaman publik.
-          Draft hanya dapat dilihat melalui admin.
-        </p>
+        <p class="note">Published years akan muncul di halaman publik. Draft hanya dapat dilihat melalui admin.</p>
       </section>
 
       <section class="panel">
         <h2>Universe Archive</h2>
-        <div class="year-list" id="yearList">
-          <p class="empty">Login untuk memuat archive.</p>
-        </div>
+        <div class="year-list" id="yearList"><p class="empty">Login untuk memuat archive.</p></div>
       </section>
     </div>
 
@@ -472,69 +121,36 @@ button:hover{opacity:.82}
         <h2>Timeline Voting</h2>
         <button type="button" id="refreshVotingBtn">Refresh</button>
       </div>
-
       <div class="voting-workspace">
         <section class="panel">
           <h2>Create Timeline Voting</h2>
-
           <form id="votingForm">
             <label for="votingTitle">Voting Title</label>
-            <input
-              id="votingTitle"
-              type="text"
-              placeholder="Example: Timeline Selection"
-              required
-            >
-
+            <input id="votingTitle" type="text" placeholder="Example: Timeline Selection" required>
             <label for="votingDescription">Description</label>
-            <textarea
-              id="votingDescription"
-              placeholder="Explain what members are voting for..."
-              required
-            ></textarea>
-
+            <textarea id="votingDescription" placeholder="Explain what members are voting for..." required></textarea>
             <label for="votingStart">Start Date and Time</label>
             <input id="votingStart" type="datetime-local" required>
-
             <label for="votingEnd">Closing Date and Time</label>
             <input id="votingEnd" type="datetime-local" required>
-
             <label>Timeline Options</label>
             <div id="votingOptions">
               <input class="option-input" type="text" placeholder="Timeline option 1" required>
               <input class="option-input" type="text" placeholder="Timeline option 2" required>
             </div>
-
-            <div class="option-actions">
-              <button type="button" id="addOptionBtn">Add Option +</button>
-            </div>
-
+            <div class="option-actions"><button type="button" id="addOptionBtn">Add Option +</button></div>
             <div class="form-actions">
-              <button class="primary" type="submit" id="createVotingBtn">
-                Create Voting
-              </button>
-              <button type="button" id="resetVotingBtn">
-                Reset
-              </button>
+              <button class="primary" type="submit" id="createVotingBtn">Create Voting</button>
+              <button type="button" id="resetVotingBtn">Reset</button>
             </div>
-
             <p class="message" id="votingFormMessage"></p>
           </form>
-
-          <p class="note">
-            Voting akan tampil di halaman publik sesuai waktu mulai
-            dan status yang ditetapkan. Pastikan waktu penutupan
-            lebih akhir daripada waktu mulai.
-          </p>
+          <p class="note">Pastikan waktu penutupan lebih akhir daripada waktu mulai.</p>
         </section>
 
         <section class="panel">
           <h2>Voting Archive</h2>
-
-          <div class="voting-list" id="adminVotingList">
-            <p class="empty">Login untuk memuat voting archive.</p>
-          </div>
-
+          <div class="voting-list" id="adminVotingList"><p class="empty">Login untuk memuat voting archive.</p></div>
           <p class="message" id="votingArchiveMessage"></p>
         </section>
       </div>
@@ -543,397 +159,354 @@ button:hover{opacity:.82}
 </main>
 
 <script>
-const FUNCTION_URL =
-  "https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/bright-processor";
+const FUNCTION_URL="https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/bright-processor";
+const VOTING_URL="https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/timeline-voting";
+const PUBLISHABLE_KEY="sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4";
+const $=id=>document.getElementById(id);
+let adminPassword="";
+let yearsCache=[];
+let votingsCache=[];
 
-const VOTING_URL =
-  "https://khpbsctojblclxcrcfqk.supabase.co/functions/v1/timeline-voting";
-
-const PUBLISHABLE_KEY =
-  "sb_publishable_9pprFassD_pDfO307hyH_A_SEfVf_E4";
-
-const $ = id => document.getElementById(id);
-
-let adminPassword = "";
-let yearsCache = [];
-let votingsCache = [];
-
-async function callAdmin(action, data = {}) {
+async function requestFunction(url,action,data={}){
   let response;
-
-  try {
-    response = await fetch(FUNCTION_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": PUBLISHABLE_KEY,
-        "x-admin-password": adminPassword
+  try{
+    response=await fetch(url,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":PUBLISHABLE_KEY,
+        "Authorization":"Bearer "+PUBLISHABLE_KEY,
+        "x-admin-password":adminPassword
       },
-      body: JSON.stringify({ action, ...data })
+      body:JSON.stringify({action,...data})
     });
-  } catch {
-    throw new Error(
-      "Gagal terhubung. Periksa koneksi, CORS, dan URL function."
-    );
+  }catch(error){
+    throw new Error("Tidak dapat terhubung. Periksa koneksi, URL function, dan CORS.");
   }
-
-  const text = await response.text();
-  let result = {};
-
-  try {
-    result = text ? JSON.parse(text) : {};
-  } catch {
-    result = { error: text };
+  const text=await response.text();
+  let result={};
+  try{result=text?JSON.parse(text):{};}catch{result={error:text};}
+  if(!response.ok||result.error||result.success===false){
+    throw new Error(result.error||result.message||"Request gagal. Status "+response.status);
   }
-
-  if (!response.ok || result.error) {
-    throw new Error(
-      result.error ||
-      result.message ||
-      "Request gagal dengan status " + response.status
-    );
-  }
-
   return result;
 }
 
-async function callVotingAdmin(action, data = {}) {
-  let response;
+function callAdmin(action,data={}){return requestFunction(FUNCTION_URL,action,data);}
+function callVotingAdmin(action,data={}){return requestFunction(VOTING_URL,action,data);}
 
-  try {
-    response = await fetch(VOTING_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": PUBLISHABLE_KEY,
-        "Authorization": "Bearer " + PUBLISHABLE_KEY,
-        "x-admin-password": adminPassword
-      },
-      body: JSON.stringify({ action, ...data })
-    });
-  } catch {
-    throw new Error(
-      "Gagal terhubung ke Timeline Voting. Periksa URL function dan CORS."
-    );
-  }
-
-  const text = await response.text();
-  let result = {};
-
-  try {
-    result = text ? JSON.parse(text) : {};
-  } catch {
-    result = { error: text };
-  }
-
-  if (!response.ok || result.error) {
-    throw new Error(
-      result.error ||
-      result.message ||
-      "Voting request gagal dengan status " + response.status
-    );
-  }
-
-  return result;
-}
-
-function extractYears(result) {
-  if (Array.isArray(result)) return result;
-  if (Array.isArray(result.data)) return result.data;
-  if (Array.isArray(result.years)) return result.years;
-  if (Array.isArray(result.records)) return result.records;
+function extractYears(result){
+  if(Array.isArray(result))return result;
+  if(Array.isArray(result.data))return result.data;
+  if(Array.isArray(result.years))return result.years;
+  if(Array.isArray(result.records))return result.records;
   return [];
 }
 
-function extractVotings(result) {
-  if (Array.isArray(result)) return result;
-  if (Array.isArray(result.votings)) return result.votings;
-  if (Array.isArray(result.data)) return result.data;
-  if (Array.isArray(result.records)) return result.records;
+function extractVotings(result){
+  if(Array.isArray(result))return result;
+  if(Array.isArray(result.votings))return result.votings;
+  if(Array.isArray(result.data))return result.data;
+  if(Array.isArray(result.records))return result.records;
   return [];
 }
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   }[char]));
 }
 
-function formatDate(value) {
-  if (!value) return "-";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) return value;
-
-  return date.toLocaleString("id-ID", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  });
+function formatDate(value){
+  if(!value)return "-";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return String(value);
+  return date.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
 }
 
-/* LOGIN */
-
-$("loginForm").addEventListener("submit", async event => {
+/* ADMIN LOGIN */
+$("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const enteredPassword = $("password").value.trim();
-
-  if (!enteredPassword) {
-    $("loginMessage").textContent = "Masukkan password admin.";
+  adminPassword=$("password").value;
+  if(!adminPassword.trim()){
+    $("loginMessage").textContent="Masukkan password admin.";
     return;
   }
-
-  adminPassword = enteredPassword;
-  $("loginMessage").textContent = "Checking access...";
-  $("loginBtn").disabled = true;
-
-  try {
-    const result = await callAdmin("list");
-
-    yearsCache = extractYears(result);
-
-    $("loginPanel").style.display = "none";
-    $("dashboard").style.display = "block";
-    $("password").value = "";
-    $("loginMessage").textContent = "";
-
+  $("loginMessage").textContent="Checking access...";
+  $("loginBtn").disabled=true;
+  try{
+    const result=await callAdmin("list");
+    yearsCache=extractYears(result);
+    $("loginPanel").style.display="none";
+    $("dashboard").style.display="block";
+    $("password").value="";
+    $("loginMessage").textContent="";
     renderYears(yearsCache);
-
     await loadVotings();
-  } catch (error) {
-    adminPassword = "";
-    $("loginMessage").textContent = error.message;
-  } finally {
-    $("loginBtn").disabled = false;
+  }catch(error){
+    adminPassword="";
+    $("loginMessage").textContent=error.message;
+  }finally{
+    $("loginBtn").disabled=false;
   }
 });
 
+$("logoutBtn").addEventListener("click",()=>{
+  adminPassword="";
+  yearsCache=[];
+  votingsCache=[];
+  $("dashboard").style.display="none";
+  $("loginPanel").style.display="block";
+  $("loginMessage").textContent="You have been logged out.";
+  $("password").value="";
+});
+
 /* UNIVERSE YEARS */
-
-async function loadYears() {
-  $("yearList").innerHTML =
-    '<p class="empty">Loading archive...</p>';
-
-  try {
-    const result = await callAdmin("list");
-    yearsCache = extractYears(result);
+async function loadYears(){
+  $("yearList").innerHTML='<p class="empty">Loading archive...</p>';
+  try{
+    const result=await callAdmin("list");
+    yearsCache=extractYears(result);
     renderYears(yearsCache);
-  } catch (error) {
-    $("yearList").innerHTML =
-      '<p class="empty">' + escapeHTML(error.message) + '</p>';
+  }catch(error){
+    $("yearList").innerHTML='<p class="empty">'+escapeHTML(error.message)+'</p>';
   }
 }
 
-function renderYears(years) {
-  $("yearList").innerHTML = "";
-
-  if (!years.length) {
-    $("yearList").innerHTML =
-      '<p class="empty">Belum ada universe year. Tambahkan tahun melalui form.</p>';
+function renderYears(years){
+  $("yearList").innerHTML="";
+  if(!years.length){
+    $("yearList").innerHTML='<p class="empty">Belum ada universe year. Tambahkan tahun melalui form.</p>';
     return;
   }
-
-  years.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "year-item";
-
-    card.innerHTML = `
+  years.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="year-item";
+    card.innerHTML=`
       <div class="year-head">
         <div class="year-number">${escapeHTML(item.year)}</div>
         <div class="status">${escapeHTML(item.status)}</div>
       </div>
-
       <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML(item.description || "")}</p>
-
+      <p>${escapeHTML(item.description||"")}</p>
       <div class="item-actions">
         <button type="button" data-action="edit">Edit</button>
-        <button type="button" data-action="toggle">
-          ${item.status === "published" ? "Unpublish" : "Publish"}
-        </button>
+        <button type="button" data-action="toggle">${item.status==="published"?"Unpublish":"Publish"}</button>
         <button type="button" data-action="delete">Delete</button>
-      </div>
-    `;
-
-    card.querySelector('[data-action="edit"]')
-      .addEventListener("click", () => editYear(item));
-
-    card.querySelector('[data-action="toggle"]')
-      .addEventListener("click", () => toggleYear(item));
-
-    card.querySelector('[data-action="delete"]')
-      .addEventListener("click", () => deleteYear(item));
-
+      </div>`;
+    card.querySelector('[data-action="edit"]').addEventListener("click",()=>editYear(item));
+    card.querySelector('[data-action="toggle"]').addEventListener("click",()=>toggleYear(item));
+    card.querySelector('[data-action="delete"]').addEventListener("click",()=>deleteYear(item));
     $("yearList").appendChild(card);
   });
 }
 
-function editYear(item) {
-  $("editId").value = item.id;
-  $("year").value = item.year ?? "";
-  $("title").value = item.title ?? "";
-  $("description").value = item.description ?? "";
-  $("status").value = item.status ?? "draft";
-
-  $("formTitle").textContent = "Edit Universe Year";
-  $("saveBtn").textContent = "Update Year";
-  $("formMessage").textContent = "";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function editYear(item){
+  $("editId").value=item.id;
+  $("year").value=item.year??"";
+  $("title").value=item.title??"";
+  $("description").value=item.description??"";
+  $("status").value=item.status??"draft";
+  $("formTitle").textContent="Edit Universe Year";
+  $("saveBtn").textContent="Update Year";
+  $("formMessage").textContent="";
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function resetForm() {
+function resetForm(){
   $("yearForm").reset();
-  $("editId").value = "";
-  $("formTitle").textContent = "Add Universe Year";
-  $("saveBtn").textContent = "Save Year";
-  $("formMessage").textContent = "";
+  $("editId").value="";
+  $("formTitle").textContent="Add Universe Year";
+  $("saveBtn").textContent="Save Year";
+  $("formMessage").textContent="";
 }
+$("resetBtn").addEventListener("click",resetForm);
 
-$("yearForm").addEventListener("submit", async event => {
+$("yearForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const id = $("editId").value;
-
-  const item = {
-    year: $("year").value.trim(),
-    title: $("title").value.trim(),
-    description: $("description").value.trim(),
-    status: $("status").value
+  const id=$("editId").value;
+  const item={
+    year:$("year").value.trim(),
+    title:$("title").value.trim(),
+    description:$("description").value.trim(),
+    status:$("status").value
   };
-
-  if (!item.year || !item.title || !item.description) {
-    $("formMessage").textContent =
-      "Lengkapi semua kolom terlebih dahulu.";
+  if(!item.year||!item.title||!item.description){
+    $("formMessage").textContent="Lengkapi semua kolom terlebih dahulu.";
     return;
   }
-
-  $("formMessage").textContent = "Saving...";
-  $("saveBtn").disabled = true;
-
-  try {
-    if (id) {
-      await callAdmin("update", { id, ...item });
-      $("formMessage").textContent = "Universe year updated.";
-    } else {
-      await callAdmin("add", item);
-      $("formMessage").textContent = "Universe year added.";
+  $("formMessage").textContent="Saving...";
+  $("saveBtn").disabled=true;
+  try{
+    if(id){
+      await callAdmin("update",{id,...item});
+      $("formMessage").textContent="Universe year updated.";
+    }else{
+      await callAdmin("add",item);
+      $("formMessage").textContent="Universe year added.";
     }
-
     resetForm();
     await loadYears();
-  } catch (error) {
-    $("formMessage").textContent = error.message;
-  } finally {
-    $("saveBtn").disabled = false;
+  }catch(error){
+    $("formMessage").textContent=error.message;
+  }finally{
+    $("saveBtn").disabled=false;
   }
 });
 
-async function toggleYear(item) {
-  const newStatus =
-    item.status === "published" ? "draft" : "published";
-
-  try {
-    await callAdmin("update", {
-      id: item.id,
-      year: item.year,
-      title: item.title,
-      description: item.description || "",
-      status: newStatus
+async function toggleYear(item){
+  const status=item.status==="published"?"draft":"published";
+  try{
+    await callAdmin("update",{
+      id:item.id,
+      year:item.year,
+      title:item.title,
+      description:item.description||"",
+      status
     });
-
     await loadYears();
-  } catch (error) {
-    alert(error.message);
-  }
+  }catch(error){alert(error.message);}
 }
 
-async function deleteYear(item) {
-  const confirmed = confirm(
-    "Hapus universe year " + item.year + "?"
-  );
-
-  if (!confirmed) return;
-
-  try {
-    await callAdmin("delete", { id: item.id });
+async function deleteYear(item){
+  if(!confirm("Hapus universe year "+item.year+"?"))return;
+  try{
+    await callAdmin("delete",{id:item.id});
     await loadYears();
-  } catch (error) {
-    alert(error.message);
-  }
+  }catch(error){alert(error.message);}
 }
 
-/* TIMELINE VOTING OPTIONS */
-
-function addVotingOption(value = "") {
-  const input = document.createElement("input");
-
-  input.type = "text";
-  input.className = "option-input";
-  input.placeholder = "Timeline option";
-  input.value = value;
-  input.required = true;
-
+/* VOTING OPTIONS */
+function addVotingOption(value=""){
+  const input=document.createElement("input");
+  input.type="text";
+  input.className="option-input";
+  input.placeholder="Timeline option";
+  input.value=value;
+  input.required=true;
   $("votingOptions").appendChild(input);
 }
+$("addOptionBtn").addEventListener("click",()=>addVotingOption());
 
-$("addOptionBtn").addEventListener("click", () => {
-  addVotingOption();
-});
-
-function resetVotingForm() {
+function resetVotingForm(){
   $("votingForm").reset();
-  $("votingOptions").innerHTML = "";
-
+  $("votingOptions").innerHTML="";
   addVotingOption();
   addVotingOption();
-
-  $("votingFormMessage").textContent = "";
+  $("votingFormMessage").textContent="";
 }
+$("resetVotingBtn").addEventListener("click",resetVotingForm);
 
-$("resetVotingBtn").addEventListener("click", resetVotingForm);
-
-/* CREATE TIMELINE VOTING */
-
-$("votingForm").addEventListener("submit", async event => {
+/* CREATE VOTING */
+$("votingForm").addEventListener("submit",async event=>{
   event.preventDefault();
+  const title=$("votingTitle").value.trim();
+  const description=$("votingDescription").value.trim();
+  const startsAt=$("votingStart").value;
+  const endsAt=$("votingEnd").value;
+  const choices=Array.from($("votingOptions").querySelectorAll("input"))
+    .map(input=>input.value.trim()).filter(Boolean);
 
-  const title = $("votingTitle").value.trim();
-  const description = $("votingDescription").value.trim();
-  const startsAt = $("votingStart").value;
-  const endsAt = $("votingEnd").value;
-
-  const options = Array.from(
-    $("votingOptions").querySelectorAll("input")
-  ).map(input => input.value.trim()).filter(Boolean);
-
-  if (options.length < 2) {
-    $("votingFormMessage").textContent =
-      "Voting harus memiliki minimal dua pilihan timeline.";
+  if(choices.length<2){
+    $("votingFormMessage").textContent="Voting harus memiliki minimal dua pilihan timeline.";
     return;
   }
 
-  const startDate = new Date(startsAt);
-  const endDate = new Date(endsAt);
+  const startDate=new Date(startsAt);
+  const endDate=new Date(endsAt);
 
-  if (
-    !startsAt ||
-    !endsAt ||
-    Number.isNaN(startDate.getTime()) ||
-    Number.isNaN(endDate.getTime()) ||
-    endDate <= startDate
-  ) {
-    $("votingFormMessage").textContent =
-      "Waktu penutupan harus lebih akhir daripada waktu mulai.";
+  if(!startsAt||!endsAt||Number.isNaN(startDate.getTime())||
+     Number.isNaN(endDate.getTime())||endDate<=startDate){
+    $("votingFormMessage").textContent="Waktu penutupan harus lebih akhir daripada waktu mulai.";
     return;
   }
 
-  const payload = {
+  const payload={
     title,
     description,
-    starts_at: startDate.to
+    starts_at:startDate.toISOString(),
+    ends_at:endDate.toISOString(),
+    choices
+  };
+
+  $("votingFormMessage").textContent="Creating voting...";
+  $("createVotingBtn").disabled=true;
+  try{
+    await callVotingAdmin("admin:create",payload);
+    $("votingFormMessage").textContent="Timeline voting berhasil dibuat.";
+    resetVotingForm();
+    await loadVotings();
+  }catch(error){
+    $("votingFormMessage").textContent=error.message;
+  }finally{
+    $("createVotingBtn").disabled=false;
+  }
+});
+
+/* LOAD VOTING ARCHIVE */
+async function loadVotings(){
+  $("adminVotingList").innerHTML='<p class="empty">Loading voting archive...</p>';
+  $("votingArchiveMessage").textContent="";
+  try{
+    const result=await callVotingAdmin("admin:list");
+    votingsCache=extractVotings(result);
+    renderVotings(votingsCache);
+  }catch(error){
+    $("adminVotingList").innerHTML='<p class="empty">'+escapeHTML(error.message)+'</p>';
+  }
+}
+
+function getChoices(voting){
+  if(Array.isArray(voting.choices))return voting.choices;
+  if(Array.isArray(voting.options))return voting.options;
+  return [];
+}
+
+function choiceName(choice){
+  if(typeof choice==="string")return choice;
+  return choice.name??choice.title??choice.label??"Pilihan";
+}
+
+function choiceVotes(choice){
+  if(typeof choice==="string")return 0;
+  return Number(choice.votes??choice.vote_count??choice.count??0);
+}
+
+function renderVotings(votings){
+  $("adminVotingList").innerHTML="";
+  if(!votings.length){
+    $("adminVotingList").innerHTML='<p class="empty">Belum ada timeline voting.</p>';
+    return;
+  }
+
+  votings.forEach(voting=>{
+    const choices=getChoices(voting);
+    const total=choices.reduce((sum,choice)=>sum+choiceVotes(choice),0);
+    const card=document.createElement("article");
+    card.className="voting-item";
+
+    let choicesHTML="";
+    choices.forEach(choice=>{
+      const votes=choiceVotes(choice);
+      const percent=total?Math.round(votes/total*100):0;
+      choicesHTML+=`
+        <div class="voting-choice">
+          <div class="voting-choice-name">
+            <span>${escapeHTML(choiceName(choice))}</span>
+            <span>${votes} vote · ${percent}%</span>
+          </div>
+          <div class="voting-bar"><div class="voting-bar-fill" style="width:${percent}%"></div></div>
+        </div>`;
+    });
+
+    card.innerHTML=`
+      <h3>${escapeHTML(voting.title||"Timeline Voting")}</h3>
+      <p>${escapeHTML(voting.description||"")}</p>
+      <div class="voting-meta">
+        Status: ${escapeHTML(voting.status||"unknown")}<br>
+        Mulai: ${escapeHTML(formatDate(voting.starts_at))}<br>
+        Ditutup: ${escapeHTML(formatDate(voting.ends_at))}<br>
+        Total suara: ${total}
+      </div>
+      ${choicesHTML}
+ 
